@@ -10,11 +10,25 @@ const fileTypes = {
 };
 
 function getFolderName(ext) {
-  for (const [folder, extensions] of Object.entries(fileTypes)) {
-    if (extensions.includes(ext.toLowerCase())) return folder;
+  const extLower = ext.toLowerCase();
+  for (const [mainCategory, subcategories] of Object.entries(fileTypes)) {
+    if (typeof subcategories === 'object' && !Array.isArray(subcategories)) {
+      // Nested category - return path.join(main, sub)
+      for (const [subCategory, extensions] of Object.entries(subcategories)) {
+        if (extensions.includes(extLower)) {
+          return path.join(mainCategory, subCategory);
+        }
+      }
+    } else if (Array.isArray(subcategories)) {
+      // Simple category - return main only
+      if (subcategories.includes(extLower)) {
+        return mainCategory;
+      }
+    }
   }
   return 'others';
 }
+
 
 async function organizeFiles(dirPath) {
   if (!dirPath) {
