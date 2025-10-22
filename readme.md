@@ -12,4 +12,4 @@ It sorts files into categorized subfolders like `images`, `documents`, `audio`, 
 ## Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com/krishnasahith/file-organizer.git
+   git clone https://github.com/OWNER/file-organizer.git
